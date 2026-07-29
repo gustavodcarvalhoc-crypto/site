@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Barbearia Viking - Agendamento & Estilo</title>
+  <style>
+    /* RESET E VARIÁVEIS GLORAIS */
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    :root {
+      --bg-dark: #121212;
+      --bg-card: #1e1e1e;
+      --accent: #d4af37; /* Dourado */
+      --text: #ffffff;
+      --text-muted: #aaaaaa;
+    }
+
+    body { background-color: var(--bg-dark); color: var(--text); line-height: 1.6; }
+
+    /* CABEÇALHO E NAVEGAÇÃO */
+    header {
+      background: rgba(0, 0, 0, 0.85);
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 5%;
+      border-bottom: 1px solid #333;
+    }
+    .logo { font-size: 1.5rem; font-weight: bold; color: var(--accent); letter-spacing: 2px; }
+    nav a { color: var(--text); text-decoration: none; margin-left: 1.5rem; font-weight: 500; transition: 0.3s; }
+    nav a:hover { color: var(--accent); }
+    .btn-login { background: var(--accent); color: #000; padding: 0.5rem 1rem; border-radius: 5px; font-weight: bold; cursor: pointer; }
+
+    /* SEÇÃO HERO */
+    .hero {
+      height: 80vh;
+      background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1200&q=80') center/cover;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 1rem;
+      margin-top: 60px;
+    }
+    .hero h1 { font-size: 3rem; color: var(--accent); margin-bottom: 1rem; }
+    .hero p { font-size: 1.2rem; max-width: 600px; margin-bottom: 2rem; color: var(--text-muted); }
+    .btn-main { background: var(--accent); color: #000; padding: 0.8rem 2rem; font-size: 1.1rem; border: none; border-radius: 5px; font-weight: bold; cursor: pointer; text-decoration: none; }
+
+    /* SEÇÕES EM GERAL */
+    section { padding: 4rem 5%; }
+    .section-title { text-align: center; font-size: 2rem; color: var(--accent); margin-bottom: 2.5rem; }
+
+    /* PORTFÓLIO */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+    .portfolio-item {
+      background: var(--bg-card);
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #333;
+      text-align: center;
+    }
+    .portfolio-item img { width: 100%; height: 250px; object-fit: cover; }
+    .portfolio-item p { padding: 1rem; font-weight: bold; }
+
+    /* ÁREA DE AGENDAMENTO */
+    .booking-container {
+      max-width: 600px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      padding: 2rem;
+      border-radius: 8px;
+      border: 1px solid #333;
+    }
+    .form-group { margin-bottom: 1.2rem; }
+    .form-group label { display: block; margin-bottom: 0.5rem; color: var(--text-muted); }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 0.8rem;
+      background: #2b2b2b;
+      border: 1px solid #444;
+      color: #fff;
+      border-radius: 5px;
+    }
+
+    /* MODAL DE LOGIN E CONFIRMAÇÃO */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.8);
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+    }
+    .modal-content {
+      background: var(--bg-card);
+      padding: 2rem;
+      border-radius: 8px;
+      width: 90%;
+      max-width: 400px;
+      position: relative;
+      border: 1px solid var(--accent);
+    }
+    .close-btn { position: absolute; top: 10px; right: 15px; font-size: 1.5rem; cursor: pointer; color: var(--text-muted); }
+
+    /* RESUMO DO AGENDAMENTO */
+    .summary-card { background: #252525; padding: 1rem; border-radius: 5px; margin-top: 1rem; border-left: 4px solid var(--accent); }
+
+    /* FOOTER */
+    footer { text-align: center; padding: 2rem; background: #0a0a0a; color: var(--text-muted); border-top: 1px solid #222; }
+  </style>
+</head>
+<body>
+
+  <!-- CABEÇALHO -->
+  <header>
+    <div class="logo">BARBEARIA VIKING</div>
+    <nav>
+      <a href="#home">Início</a>
+      <a href="#portfolio">Portfólio</a>
+      <a href="#agendamento">Agendar</a>
+      <a href="#" class="btn-login" onclick="openModal('loginModal')">Entrar</a>
+    </nav>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section id="home" class="hero">
+    <h1>ESTILO & TRADIÇÃO</h1>
+    <p>Cortes modernos, barba alinhada e o melhor atendimento da cidade. Garanta seu horário em poucos cliques.</p>
+    <a href="#agendamento" class="btn-main">Agendar Horário</a>
+  </section>
+
+  <!-- PORTFÓLIO -->
+  <section id="portfolio">
+    <h2 class="section-title">Nosso Trabalho</h2>
+    <div class="portfolio-grid">
+      <div class="portfolio-item">
+        <img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=500&q=80" alt="Corte Degradê">
+        <p>Corte Fade / Degradê</p>
+      </div>
+      <div class="portfolio-item">
+        <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=500&q=80" alt="Barba Alinhada">
+        <p>Barba Terapia & Alinhamento</p>
+      </div>
+      <div class="portfolio-item">
+        <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=500&q=80" alt="Corte Clássico">
+        <p>Corte Clássico & Tesoura</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMULÁRIO DE AGENDAMENTO -->
+  <section id="agendamento">
+    <h2 class="section-title">Faça seu Agendamento</h2>
+    <div class="booking-container">
+      <form id="bookingForm" onsubmit="confirmBooking(event)">
+        <div class="form-group">
+          <label for="name">Seu Nome Completo:</label>
+          <input type="text" id="name" required placeholder="Ex: João Silva">
+        </div>
+        <div class="form-group">
+          <label for="phone">Telefone / WhatsApp:</label>
+          <input type="tel" id="phone" required placeholder="(11) 99999-9999">
+        </div>
+        <div class="form-group">
+          <label for="service">Escolha o Serviço:</label>
+          <select id="service" required>
+            <option value="">Selecione...</option>
+            <option value="Corte de Cabelo (R$ 45,00)">Corte de Cabelo - R$ 45,00</option>
+            <option value="Barba Completa (R$ 35,00)">Barba Completa - R$ 35,00</option>
+            <option value="Combo Cabelo + Barba (R$ 70,00)">Combo Cabelo + Barba - R$ 70,00</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="barber">Barbeiro de Preferência:</label>
+          <select id="barber" required>
+            <option value="Qualquer Barbeiro">Qualquer Barbeiro Disponível</option>
+            <option value="Carlos Vance">Carlos Vance</option>
+            <option value="Lucas 'Barba' Silva">Lucas "Barba" Silva</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="date">Data:</label>
+          <input type="date" id="date" required>
+        </div>
+        <div class="form-group">
+          <label for="time">Horário:</label>
+          <input type="time" id="time" required>
+        </div>
+        <button type="submit" class="btn-main" style="width: 100%;">Confirmar Agendamento</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- MODAL DE LOGIN / CADASTRO -->
+  <div id="loginModal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal('loginModal')">&times;</span>
+      <h3 style="color: var(--accent); margin-bottom: 1rem;">Acessar Conta</h3>
+      <form onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label>E-mail:</label>
+          <input type="email" required placeholder="seu@email.com">
+        </div>
+        <div class="form-group">
+          <label>Senha:</label>
+          <input type="password" required placeholder="******">
+        </div>
+        <button type="submit" class="btn-main" style="width: 100%;">Entrar</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL DE CONFIRMAÇÃO DE AGENDAMENTO -->
+  <div id="confirmModal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal('confirmModal')">&times;</span>
+      <h3 style="color: #4CAF50; margin-bottom: 1rem;">✓ Agendamento Solicitado!</h3>
+      <p>Abaixo estão os detalhes do seu agendamento:</p>
+      <div id="summaryDetails" class="summary-card"></div>
+      <button class="btn-main" style="width: 100%; margin-top: 1rem;" onclick="closeModal('confirmModal')">Concluir</button>
+    </div>
+  </div>
+
+  <!-- RODAPÉ -->
+  <footer>
+    <p>&copy; 2026 Barbearia Viking. Todos os direitos reservados.</p>
+  </footer>
+
+  <!-- JAVASCRIPT LÓGICA INTERATIVA -->
+  <script>
+    // Configurar a data mínima do formulário para "hoje"
+    document.getElementById('date').min = new Date().toISOString().split('T')[0];
+
+    function openModal(id) {
+      document.getElementById(id).style.display = 'flex';
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).style.display = 'none';
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      alert('Login realizado com sucesso!');
+      closeModal('loginModal');
+    }
+
+    function confirmBooking(e) {
+      e.preventDefault();
+      
+      const name = document.getElementById('name').value;
+      const phone = document.getElementById('phone').value;
+      const service = document.getElementById('service').value;
+      const barber = document.getElementById('barber').value;
+      const date = document.getElementById('date').value;
+      const time = document.getElementById('time').value;
+
+      const summaryHTML = `
+        <p><strong>Cliente:</strong> ${name}</p>
+        <p><strong>Telefone:</strong> ${phone}</p>
+        <p><strong>Serviço:</strong> ${service}</p>
+        <p><strong>Barbeiro:</strong> ${barber}</p>
+        <p><strong>Data:</strong> ${date.split('-').reverse().join('/')}</p>
+        <p><strong>Horário:</strong> ${time}</p>
+      `;
+
+      document.getElementById('summaryDetails').innerHTML = summaryHTML;
+      openModal('confirmModal');
+      document.getElementById('bookingForm').reset();
+    }
+  </script>
+</body>
+</html>
